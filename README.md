@@ -21,7 +21,7 @@ npm run preview
 - Dashboard tanaman aktif, biaya, pendapatan, dan keuntungan bersih.
 - Tambah, edit, hapus, cari, dan filter tanaman. Catat jenis, lahan, luas (opsional), modal bibit, tanggal beli/tanam, perkiraan panen, dan status.
 - Pembelian bibit dan penanaman memiliki bagian terpisah dalam satu tanaman/lingkungan tanam: tanggal beli, jumlah dibeli, modal, tanggal tanam, dan jumlah ditanam. Jumlah dibeli/ditanam adalah bilangan bulat (bibit/pohon), boleh berbeda dan boleh dikosongkan. Nilai kosong tetap kosong pada data lama; angka 0 dibedakan dari belum diisi.
-- Tambah, edit, dan hapus biaya pupuk, obat, tenaga kerja, serta pengeluaran lain untuk masing-masing tanaman.
+- Tambah, edit, dan hapus biaya pupuk, obat, jasa/tenaga kerja, serta pengeluaran lain untuk masing-masing tanaman. Kategori Jasa menyediakan penanaman, penyemprotan, macul, ngasak, pemupukan, penyiangan, panen, dan nama jasa lainnya. Biaya jasa dihitung dalam pengeluaran/keuntungan dan ditampilkan sebagai komposisi biaya tersendiri. Kategori Tenaga kerja pada data lama tetap didukung. Jenis jasa ikut ekspor CSV.
 - Tambah, edit, dan hapus hasil panen dalam kg dan harga jual per kg.
 - Grafik pendapatan/pengeluaran bulanan dengan pilihan tahun, grafik tahunan, komposisi biaya, dan keuntungan per tanaman.
 - Ekspor seluruh catatan sebagai CSV dengan pemisah titik koma untuk spreadsheet lokal Indonesia.
