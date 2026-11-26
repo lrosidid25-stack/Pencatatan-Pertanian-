@@ -1,1 +1,53 @@
-# Pencatatan-Pertanian-
+# TaniNote
+
+Aplikasi web pencatatan pertanian berbahasa Indonesia. Dibangun menggunakan React, Vite, Recharts, dan Lucide; font disertakan secara lokal.
+
+## Menjalankan
+
+```sh
+npm install
+npm run dev
+```
+
+Buka port 5173. Server mendukung live preview pada host eksternal.
+
+```sh
+npm run build
+npm run preview
+```
+
+## Fitur
+
+- Dashboard tanaman aktif, biaya, pendapatan, dan keuntungan bersih.
+- Tambah, edit, hapus, cari, dan filter tanaman. Catat jenis, lahan, luas, modal bibit, tanggal beli/tanam, perkiraan panen, dan status.
+- Tambah, edit, dan hapus biaya pupuk, obat, tenaga kerja, serta pengeluaran lain untuk masing-masing tanaman.
+- Tambah, edit, dan hapus hasil panen dalam kg dan harga jual per kg.
+- Grafik pendapatan/pengeluaran bulanan dengan pilihan tahun, grafik tahunan, komposisi biaya, dan keuntungan per tanaman.
+- Ekspor seluruh catatan sebagai CSV dengan pemisah titik koma untuk spreadsheet lokal Indonesia.
+- Desain responsif dan panduan penggunaan.
+
+## Perhitungan
+
+- Pendapatan = jumlah kg panen × harga jual per kg.
+- Pengeluaran = modal bibit + seluruh biaya perawatan.
+- Keuntungan bersih = pendapatan − pengeluaran.
+- Kartu ringkasan dan tabel keuntungan mencakup seluruh periode; filter tahun/periode hanya berlaku untuk grafik keuangan.
+- Grafik biaya bibit mengikuti tanggal beli bibit; pengeluaran lain dan panen mengikuti tanggal masing-masing catatan.
+- Panen dapat dicatat beberapa kali per tanaman; status tanaman dikelola manual.
+- Tanaman dengan catatan pengeluaran/panen terkait tidak dapat dihapus sebelum catatan terkait dihapus.
+
+## Penyimpanan dan batasan
+
+Data disimpan dalam `localStorage` browser (`taninote-v1`) dan bertahan setelah pemuatan ulang. Belum ada backend, autentikasi, atau sinkronisasi antarperangkat. Tidak ada koneksi ke layanan eksternal yang diperlukan untuk penggunaan normal. Data browser yang dihapus akan menghapus catatan; ekspor secara berkala untuk menyimpan salinan. CSV adalah ekspor, belum tersedia fitur impor.
+
+Data contoh diisi pada kunjungan pertama. Gunakan **Pengaturan → Hapus seluruh data** untuk mulai mencatat kebun sendiri. Penghapusan ini mencakup semua catatan, bukan hanya data contoh.
+
+## Pengujian
+
+Jalankan server pengembangan, lalu pada terminal lain:
+
+```sh
+npm test
+```
+
+Smoke test menggunakan Playwright dan paket Chromium untuk Linux. Menguji dashboard, tambah/edit tanaman, penyimpanan setelah reload, tambah biaya dan panen, perhitungan keuntungan, pergantian grafik, ekspor CSV, modal detail/Escape, dan navigasi seluler tanpa overflow horizontal. Screenshot pengujian ada di `test-results/` (tidak dilacak Git).
