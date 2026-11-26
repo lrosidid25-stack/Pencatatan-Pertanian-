@@ -19,7 +19,7 @@ npm run preview
 ## Fitur
 
 - Dashboard tanaman aktif, biaya, pendapatan, dan keuntungan bersih.
-- Tambah, edit, hapus, cari, dan filter tanaman. Catat jenis, lahan, luas, modal bibit, tanggal beli/tanam, perkiraan panen, dan status.
+- Tambah, edit, hapus, cari, dan filter tanaman. Catat jenis, lahan, luas (opsional), modal bibit, tanggal beli/tanam, perkiraan panen, dan status.
 - Tambah, edit, dan hapus biaya pupuk, obat, tenaga kerja, serta pengeluaran lain untuk masing-masing tanaman.
 - Tambah, edit, dan hapus hasil panen dalam kg dan harga jual per kg.
 - Grafik pendapatan/pengeluaran bulanan dengan pilihan tahun, grafik tahunan, komposisi biaya, dan keuntungan per tanaman.
