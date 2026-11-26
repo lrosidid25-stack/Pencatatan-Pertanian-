@@ -20,6 +20,7 @@ npm run preview
 
 - Dashboard tanaman aktif, biaya, pendapatan, dan keuntungan bersih.
 - Tambah, edit, hapus, cari, dan filter tanaman. Catat jenis, lahan, luas (opsional), modal bibit, tanggal beli/tanam, perkiraan panen, dan status.
+- Pembelian bibit dan penanaman memiliki bagian terpisah dalam satu tanaman/lingkungan tanam: tanggal beli, jumlah dibeli, modal, tanggal tanam, dan jumlah ditanam. Jumlah dibeli/ditanam adalah bilangan bulat (bibit/pohon), boleh berbeda dan boleh dikosongkan. Nilai kosong tetap kosong pada data lama; angka 0 dibedakan dari belum diisi.
 - Tambah, edit, dan hapus biaya pupuk, obat, tenaga kerja, serta pengeluaran lain untuk masing-masing tanaman.
 - Tambah, edit, dan hapus hasil panen dalam kg dan harga jual per kg.
 - Grafik pendapatan/pengeluaran bulanan dengan pilihan tahun, grafik tahunan, komposisi biaya, dan keuntungan per tanaman.
@@ -50,4 +51,4 @@ Jalankan server pengembangan, lalu pada terminal lain:
 npm test
 ```
 
-Smoke test menggunakan Playwright dan paket Chromium untuk Linux. Menguji dashboard, tambah/edit tanaman, penyimpanan setelah reload, tambah biaya dan panen, perhitungan keuntungan, pergantian grafik, ekspor CSV, modal detail/Escape, dan navigasi seluler tanpa overflow horizontal. Screenshot pengujian ada di `test-results/` (tidak dilacak Git).
+Smoke test menggunakan Playwright dan paket Chromium untuk Linux. Menguji dashboard, tambah/edit tanaman, penyimpanan setelah reload, tambah biaya dan panen, perhitungan keuntungan, pergantian grafik, ekspor CSV, modal detail/Escape, navigasi seluler tanpa overflow horizontal, serta tanggal/jumlah pembelian dan penanaman yang independen (termasuk 0, kosong, penyimpanan setelah reload, edit, dan ekspor CSV). Screenshot pengujian ada di `test-results/` (tidak dilacak Git).
