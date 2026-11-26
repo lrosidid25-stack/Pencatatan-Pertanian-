@@ -205,4 +205,47 @@ assert.ok(pickingRows.some(line=>line.endsWith(';"1"')));
 assert.ok(pickingRows.some(line=>line.endsWith(';"2"')));
 assert.deepEqual(errors,[]);
 console.log('PASS: dashboard, crop creation and persistence, expenses, harvest, profit calculation, chart toggles, CSV download, responsive navigation.');
+// Cloud paths are mocked: these assertions do not claim real Google authorization.
+const cloudPage=await browser.newPage({viewport:{width:390,height:844}});
+let connected=false,cloudDb={crops:[],expenses:[],harvests:[]},revision='',failWrite=false,writes=0;
+const legacy={crops:[{id:'personal-1',name:'Cabai Pribadi',type:'Cabai',location:'Kebun Rumah',seedCost:100000,area:null,buyDate:'2026-09-01',plantDate:'2026-09-03',harvestDate:'2026-12-01',status:'Tumbuh',icon:'chili'}],expenses:[],harvests:[]};
+await cloudPage.addInitScript(data=>{if(!localStorage.getItem('taninote-v1'))localStorage.setItem('taninote-v1',JSON.stringify(data))},legacy);
+await cloudPage.route('**/api/google?**',async route=>{
+  const req=route.request(),action=new URL(req.url()).searchParams.get('action');let body,status=200;
+  if(action==='status')body={configured:true,connected,...(connected?{email:'owner@example.com',spreadsheetUrl:'https://docs.google.com/spreadsheets/'}:{})};
+  if(action==='data'&&req.method()==='GET')body={db:cloudDb,revision,savedAt:revision?'2026-11-26T10:00:00Z':null};
+  if(action==='data'&&req.method()==='PUT'){writes++;if(failWrite){status=502;body={error:'Gagal menyimpan ke Google Sheets. Coba lagi.'}}else{const payload=req.postDataJSON();cloudDb=payload.db;revision='rev-'+writes;body={revision,savedAt:'2026-11-26T10:00:00Z'}}}
+  await route.fulfill({status,contentType:'application/json',body:JSON.stringify(body)});
+});
+await cloudPage.goto('http://localhost:5173');
+await cloudPage.getByRole('heading',{name:'Kebun pribadi Anda'}).waitFor();
+assert.equal(await cloudPage.getByText('Cabai Pribadi',{exact:true}).count(),0);
+assert.equal(writes,0);
+connected=true;await cloudPage.reload();
+await cloudPage.getByRole('heading',{name:'Mulai dengan Google Sheets'}).waitFor();
+assert.equal(writes,0);
+assert.equal(await cloudPage.getByRole('button',{name:'Pindahkan catatan browser',exact:true}).isDisabled(),true);
+await cloudPage.getByRole('checkbox').check();
+cloudPage.on('dialog',dialog=>dialog.accept());
+await cloudPage.getByRole('button',{name:'Pindahkan catatan browser',exact:true}).click();
+await cloudPage.getByRole('heading',{name:'Ringkasan kebun Anda'}).waitFor();
+assert.equal(writes,1);assert.equal(cloudDb.crops[0].name,'Cabai Pribadi');
+assert.equal(await cloudPage.evaluate(()=>localStorage.getItem('taninote-sheets-migrated')),'1');
+await cloudPage.getByRole('button',{name:'Tambah Tanaman',exact:true}).click();
+await cloudPage.getByLabel('Nama tanaman').fill('Tomat Gagal Simpan');await cloudPage.getByLabel('Lokasi lahan').fill('Barat');
+await cloudPage.getByLabel('Modal bibit').fill('12000');await cloudPage.getByLabel('Perkiraan panen').fill('2027-01-01');
+failWrite=true;await cloudPage.getByRole('button',{name:'Simpan catatan'}).click();
+await cloudPage.getByRole('alert').getByText('Gagal menyimpan ke Google Sheets.',{exact:false}).waitFor();
+assert.equal(cloudDb.crops.length,1);
+assert.equal(await cloudPage.evaluate(()=>JSON.parse(localStorage.getItem('taninote-cloud-draft')).db.crops.length),2);
+await cloudPage.keyboard.press('Escape');
+failWrite=false;await cloudPage.getByRole('button',{name:'Coba simpan draf'}).click();
+await cloudPage.getByText('Tersimpan di Google Sheets',{exact:true}).waitFor();
+assert.equal(cloudDb.crops.length,2);
+assert.equal(await cloudPage.evaluate(()=>localStorage.getItem('taninote-cloud-draft')),null);
+await cloudPage.reload();await cloudPage.getByRole('heading',{name:'Ringkasan kebun Anda'}).waitFor();
+assert.equal(writes,3); // Reload reads, never re-uploads.
+assert.ok(await cloudPage.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+await cloudPage.screenshot({path:'test-results/sheets-mobile.png',fullPage:true});
+console.log('PASS: private sign-in gate, explicit one-time migration, no automatic demo upload, failed-save draft, retry, cloud reload and mobile layout (mock Google API).');
 await browser.close();
