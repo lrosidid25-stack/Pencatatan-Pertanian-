@@ -34,7 +34,7 @@ npm run preview
 - Keuntungan bersih = pendapatan − pengeluaran.
 - Kartu ringkasan dan tabel keuntungan mencakup seluruh periode; filter tahun/periode hanya berlaku untuk grafik keuangan.
 - Grafik biaya bibit mengikuti tanggal beli bibit; pengeluaran lain dan panen mengikuti tanggal masing-masing catatan.
-- Panen dapat dicatat beberapa kali per tanaman; status tanaman dikelola manual.
+- Panen dapat dicatat beberapa kali per tanaman; nomor petikan otomatis mengikuti urutan tanggal (pada tanggal sama mengikuti urutan pencatatan). Riwayat di detail tanaman menampilkan tanggal, berat, harga per kg, penjualan, dan edit/hapus setiap petikan. Ringkasan menampilkan jumlah petikan, total kg, pendapatan, dan keuntungan berjalan. Modal bibit dihitung sekali per tanaman; status tanaman dikelola manual dan tidak otomatis selesai setelah panen. Tombol panen berikutnya memilih tanaman yang sama secara otomatis. Nomor petikan ikut ekspor CSV.
 - Tanaman dengan catatan pengeluaran/panen terkait tidak dapat dihapus sebelum catatan terkait dihapus.
 
 ## Penyimpanan dan batasan
@@ -51,4 +51,4 @@ Jalankan server pengembangan, lalu pada terminal lain:
 npm test
 ```
 
-Smoke test menggunakan Playwright dan paket Chromium untuk Linux. Menguji dashboard, tambah/edit tanaman, penyimpanan setelah reload, tambah biaya dan panen, perhitungan keuntungan, pergantian grafik, ekspor CSV, modal detail/Escape, navigasi seluler tanpa overflow horizontal, serta tanggal/jumlah pembelian dan penanaman yang independen (termasuk 0, kosong, penyimpanan setelah reload, edit, dan ekspor CSV). Screenshot pengujian ada di `test-results/` (tidak dilacak Git).
+Smoke test menggunakan Playwright dan paket Chromium untuk Linux. Menguji dashboard, tambah/edit tanaman, penyimpanan setelah reload, tambah biaya dan panen, perhitungan keuntungan, pergantian grafik, ekspor CSV, modal detail/Escape, navigasi seluler tanpa overflow horizontal, serta tanggal/jumlah pembelian dan penanaman yang independen (termasuk 0, kosong, penyimpanan setelah reload, edit, dan ekspor CSV). Pengujian juga mencakup tiga petikan pada satu tanaman, tanggal mundur, edit/hapus petikan, pemilihan tanaman otomatis, perhitungan modal satu kali, persistensi, dan ekspor nomor petikan. Screenshot pengujian ada di `test-results/` (tidak dilacak Git).
